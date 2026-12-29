@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PR Ready checks your pull request details, shows what is missing, and turns them into clean GitHub-ready Markdown.">
+  <title>PR Ready — Make your next PR easy to review</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23153d32'/%3E%3Cpath d='M18 45V19h11a7.5 7.5 0 0 1 0 15H18' fill='none' stroke='%23f8f5ea' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M39 38l5 5 9-10' fill='none' stroke='%23c9f26f' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#pr-title">Skip to the form</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+        <rect width="36" height="36" rx="11" fill="#153d32"></rect>
+        <path d="M11.5 25.5V10.5h6.2a4.4 4.4 0 0 1 0 8.8h-6.2" fill="none" stroke="#f8f5ea" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M22.5 21.2l2.7 2.7 4.8-5.6" fill="none" stroke="#c9f26f" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <span class="brand-name">PR Ready</span>
+    </div>
+
+    <button class="button button-ghost" id="example-button" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"></path>
+        <path d="M19 15.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6Z"></path>
+      </svg>
+      <span>Load example</span>
+    </button>
+  </header>
+
+  <main class="page">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-main">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Pull request coach</p>
+        <h1 id="page-title">Make your next PR <em>easy to review.</em></h1>
+      </div>
+      <p class="intro-copy">Vague descriptions slow reviews down. Add your details, catch what’s missing, and copy clean Markdown — all in about two minutes.</p>
+    </section>
+
+    <div class="workspace">
+      <!-- Left: the form and a quick reviewer tip -->
+      <div class="editor-column">
+        <section class="card editor-card" aria-labelledby="editor-title">
+          <header class="card-header editor-header">
+            <div>
+              <p class="eyebrow">Step 01 · The details</p>
+              <h2 id="editor-title">Describe your change</h2>
+            </div>
+            <span class="time-pill">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7.5V12l3 2"></path>
+              </svg>
+              2 min
+            </span>
+          </header>
+
+          <form class="pr-form" id="pr-form" novalidate>
+            <div class="field">
+              <div class="field-head">
+                <label for="pr-title">PR title <span class="required-mark" title="Required" aria-hidden="true">*</span></label>
+                <span class="field-meta"><span id="title-count">0</span>/90</span>
+              </div>
+              <input
+                class="text-input"
+                id="pr-title"
+                name="title"
+                type="text"
+                maxlength="90"
+                placeholder="e.g. fix: prevent crash when the cart is empty"
+                autocomplete="off"
+                spellcheck="true"
+                aria-required="true"
+              >
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <div class="field-head">
+                  <label for="change-type">Type of change <span class="required-mark" title="Required" aria-hidden="true">*</span></label>
+                </div>
+                <div class="select-wrap">
+                  <select class="select-input is-placeholder" id="change-type" name="type" aria-required="true">
+                    <option value="" selected>Choose a type…</option>
+                    <option value="feature">Feature</option>
+                    <option value="bug">Bug fix</option>
+                    <option value="docs">Documentation</option>
+                    <option value="refactor">Refactor</option>
+                    <option value="performance">Performance</option>
+                    <option value="tests">Tests</option>
+                    <option value="chore">Chore</option>
+                  </select>
+                  <svg class="select-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-head">
+                  <label for="issue-number">Issue number</label>
+                  <span class="optional-badge">Optional</span>
+                </div>
+                <div class="input-prefix">
+                  <span aria-hidden="true">#</span>
+                  <input
+                    id="issue-number"
+                    name="issue"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="8"
+                    placeholder="123"
+                    autocomplete="off"
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-head">
+                <label for="summary">What changed? <span class="required-mark" title="Required" aria-hidden="true">*</span></label>
+                <span class="field-meta"><span id="summary-count">0</span>/300</span>
+              </div>
+              <textarea
+                class="text-area"
+                id="summary"
+                name="summary"
+                rows="4"
+                maxlength="300"
+                placeholder="What changed, and why? Aim for 60+ characters with specific details."
+                spellcheck="true"
+                aria-required="true"
+              ></textarea>
+            </div>
+
+            <div class="field">
+              <div class="field-head">
+                <label for="testing">How to test it <span class="required-mark" title="Required" aria-hidden="true">*</span></label>
+                <span class="field-meta"><span id="testing-count">0</span>/500</span>
+              </div>
+              <textarea
+                class="text-area"
+                id="testing"
+                name="testing"
+                rows="4"
+                maxlength="500"
+                placeholder="1. Open the checkout page with an empty cart&#10;2. Confirm it loads without errors"
+                spellcheck="true"
+                aria-required="true"
+                aria-describedby="testing-help"
+              ></textarea>
+              <p class="field-help" id="testing-help">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M9 10l-5 5 5 5"></path>
+                  <path d="M20 4v7a4 4 0 0 1-4 4H4"></path>
+                </svg>
+                Write at least 2 steps, one per line — we’ll number them in your Markdown.
+              </p>
+            </div>
+
+            <div class="form-footer">
+              <button class="button button-text" id="clear-button" type="button" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                  <path d="M3 3v5h5"></path>
+                </svg>
+                Clear form
+              </button>
+              <p class="privacy-note">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <rect x="4" y="10.5" width="16" height="10" rx="2.5"></rect>
+                  <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path>
+                </svg>
+                Nothing leaves your browser.
+              </p>
+            </div>
+          </form>
+        </section>
+
+        <aside class="tip-card" aria-label="Reviewer tip">
+          <span class="tip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path d="M9 18h6"></path>
+              <path d="M10 21h4"></path>
+              <path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"></path>
+            </svg>
+          </span>
+          <div class="tip-copy">
+            <p class="tip-label">Reviewer tip</p>
+            <p class="tip-text">A great description answers <strong>what changed</strong> and <strong>how to check it</strong> — before a reviewer even opens the diff.</p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Right: live score, checklist and Markdown -->
+      <div class="results-column" role="region" aria-label="PR readiness results">
+        <section class="score-card" id="score-card" aria-labelledby="score-title">
+          <div class="score-ring" id="score-ring" role="img" aria-label="Readiness score: 0 out of 100">
+            <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <circle class="score-ring-track" cx="60" cy="60" r="54"></circle>
+              <circle class="score-ring-progress" id="score-ring-progress" cx="60" cy="60" r="54" transform="rotate(-90 60 60)"></circle>
+            </svg>
+            <div class="score-number-wrap" aria-hidden="true">
+              <span class="score-number" id="score-number">0</span>
+              <span class="score-total">/ 100</span>
+            </div>
+          </div>
+
+          <div class="score-copy">
+            <p class="eyebrow eyebrow-on-dark">Live readiness score</p>
+            <h2 id="score-title">Let’s get started</h2>
+            <p class="score-message" id="score-message">Fill in the form to build your readiness score.</p>
+            <div class="score-status">
+              <span class="score-status-dot" aria-hidden="true"></span>
+              <span id="score-status">Not started</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card checklist-card" aria-labelledby="checklist-heading">
+          <header class="card-header compact-header">
+            <div>
+              <p class="eyebrow">Step 02 · Quality check</p>
+              <h2 id="checklist-heading">Quick checklist</h2>
+            </div>
+            <span class="count-pill" id="checklist-count">0 / 4 done</span>
+          </header>
+
+          <ul class="checklist" aria-label="Pull request readiness checklist">
+            <li class="check-item is-missing" data-check="title">
+              <span class="check-icon" aria-hidden="true"></span>
+              <div class="check-body">
+                <div class="check-top">
+                  <span class="check-label">Clear, specific title</span>
+                  <span class="check-points">25 pts</span>
+                </div>
+                <p class="check-hint" id="title-hint">Add a title like “fix: prevent checkout crash on empty carts”.</p>
+              </div>
+            </li>
+
+            <li class="check-item is-missing" data-check="type">
+              <span class="check-icon" aria-hidden="true"></span>
+              <div class="check-body">
+                <div class="check-top">
+                  <span class="check-label">Type of change selected</span>
+                  <span class="check-points">15 pts</span>
+                </div>
+                <p class="check-hint" id="type-hint">Pick the kind of change you’re making.</p>
+              </div>
+            </li>
+
+            <li class="check-item is-missing" data-check="summary">
+              <span class="check-icon" aria-hidden="true"></span>
+              <div class="check-body">
+                <div class="check-top">
+                  <span class="check-label">Summary explains the change</span>
+                  <span class="check-points">30 pts</span>
+                </div>
+                <p class="check-hint" id="summary-hint">Describe what changed and why (60+ characters).</p>
+              </div>
+            </li>
+
+            <li class="check-item is-missing" data-check="testing">
+              <span class="check-icon" aria-hidden="true"></span>
+              <div class="check-body">
+                <div class="check-top">
+                  <span class="check-label">Two clear testing steps</span>
+                  <span class="check-points">30 pts</span>
+                </div>
+                <p class="check-hint" id="testing-hint">List at least 2 steps so reviewers can check your work.</p>
+              </div>
+            </li>
+
+            <li class="check-item is-optional" data-check="issue">
+              <span class="check-icon" aria-hidden="true"></span>
+              <div class="check-body">
+                <div class="check-top">
+                  <span class="check-label">Linked to an issue</span>
+                  <span class="check-points check-points-optional">Optional</span>
+                </div>
+                <p class="check-hint" id="issue-hint">Optional — link an issue if one exists.</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="card markdown-card" aria-labelledby="markdown-heading">
+          <header class="card-header compact-header markdown-header">
+            <div>
+              <p class="eyebrow">Step 03 · Copy &amp; paste</p>
+              <h2 id="markdown-heading">GitHub-ready Markdown</h2>
+            </div>
+            <button class="button button-primary copy-button" id="copy-button" type="button" disabled>
+              <svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="8" y="8" width="13" height="13" rx="2.5"></rect>
+                <path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-8A2.5 2.5 0 0 0 3 5.5v8A2.5 2.5 0 0 0 5.5 16H8"></path>
+              </svg>
+              <svg class="icon-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg>
+              <span id="copy-button-label">Copy Markdown</span>
+            </button>
+          </header>
+
+          <div class="code-window">
+            <div class="code-topbar">
+              <span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="code-filename">pull_request.md</span>
+              <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+            </div>
+            <pre class="markdown-preview is-empty" id="markdown-preview" role="region" tabindex="0" aria-label="GitHub-ready Markdown preview"><code id="markdown-output">Your Markdown will appear here as you type.
+
+Start with a clear PR title, or load the example to see how it works.</code></pre>
+          </div>
+
+          <p class="copy-hint" id="copy-hint">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="m8.5 12.5 2.5 2.5 4.5-5.5"></path>
+            </svg>
+            <span id="copy-hint-text">Complete all 4 required fields to enable copying (0 of 4 done).</span>
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>PR Ready <span aria-hidden="true">·</span> Clearer pull requests, calmer reviews.</p>
+    <p class="footer-meta"><span class="footer-dot" aria-hidden="true"></span> Works offline, no data leaves your browser</p>
+  </footer>
+</body>
+</html>
